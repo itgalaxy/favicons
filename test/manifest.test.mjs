@@ -51,6 +51,23 @@ it("should list preferrable related applications", async () => {
   expect(manifest.related_applications).toStrictEqual(relatedApplications);
 });
 
+it("should allow a manifest id distinct from the start URL", async () => {
+  expect.assertions(2);
+
+  const result = await favicons(logo_png, {
+    id: "/app",
+    start_url: "/app?source=homescreen",
+    output: { images: false, html: false },
+  });
+  const manifestFile = result.files.find(
+    (file) => file.name === "manifest.webmanifest",
+  );
+
+  const manifest = JSON.parse(manifestFile.contents);
+  expect(manifest.id).toBe("/app");
+  expect(manifest.start_url).toBe("/app?source=homescreen");
+});
+
 it("should allow renaming of manifest", async () => {
   expect.assertions(2);
 

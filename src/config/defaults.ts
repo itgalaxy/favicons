@@ -58,6 +58,7 @@ export interface FaviconOptions {
   readonly appleStatusBarStyle?: string;
   readonly display?: string;
   readonly orientation?: string;
+  readonly id?: string;
   readonly scope?: string;
   readonly start_url?: string;
   readonly version?: string;
