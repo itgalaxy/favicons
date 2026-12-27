@@ -210,6 +210,7 @@ export class AndroidPlatform extends Platform {
       lang: options.lang,
       display: options.display,
       orientation: options.orientation,
+      id: options.id,
       scope: options.scope,
       start_url: options.start_url,
       background_color: options.background,
